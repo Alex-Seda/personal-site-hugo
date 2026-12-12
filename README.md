@@ -50,6 +50,17 @@ hugo --minify
 
 The `public/` and `resources/` directories are generated build artifacts and are intentionally ignored by Git.
 
+## Deployment (Docker / Coolify)
+
+The `Dockerfile` builds the site with Hugo Extended and serves `public/` from `nginx:alpine` on port 80 (config in `deploy/nginx/`). TLS and routing are handled by Coolify's Traefik, so no host ports are published.
+
+```sh
+docker build -t personal-site .                       # optional: --build-arg HUGO_BASEURL=https://example.com/
+docker run --rm --name personal-site personal-site     # no -p: reach it via a Docker network; health check is GET /healthz
+```
+
+In Coolify: create an application from this repository, choose the **Dockerfile** build pack, set the exposed port to `80`, and assign the domain `https://alexanderseda.com`. Leave the "Ports Mappings" field empty.
+
 ## Project structure
 
 ```text

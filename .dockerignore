@@ -1,0 +1,8 @@
+.git
+.gitignore
+.dockerignore
+Dockerfile
+README.md
+public/
+resources/
+.hugo_build.lock
